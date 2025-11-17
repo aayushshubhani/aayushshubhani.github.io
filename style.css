@@ -1,0 +1,316 @@
+/* =========================================================
+   CityPulse — style.css (FINAL)
+   Clean, spacious, animated, dark/light theme
+========================================================= */
+
+/* ----------------- Root Variables ----------------- */
+:root {
+  --bg: #0A0F1F;
+  --card: #131B2E;
+  --accent: #4CC9F0;
+  --accent2: #4361EE;
+  --text: #E6EDF5;
+  --muted: #8A93A6;
+  --glass: rgba(255,255,255,0.06);
+
+  --radius: 18px;
+  --max-width: 1150px;
+
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* ----------------- Base ----------------- */
+* { box-sizing: border-box; }
+html,body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  padding: 30px 12px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ----------------- App Container ----------------- */
+.app {
+  width: 100%;
+  max-width: var(--max-width);
+  padding: 20px;
+}
+
+/* ----------------- Header ----------------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  gap: 16px;
+}
+
+.brand { display:flex; align-items:center; gap:12px; }
+.logo {
+  width:50px; height:50px; border-radius:12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display:flex; align-items:center; justify-content:center; font-weight:700;
+}
+.title { font-size:22px; font-weight:700; margin:0; line-height:1; }
+.subtitle { font-size:13px; color:var(--muted); margin-top:2px; }
+
+/* ----------------- Nav ----------------- */
+nav { display:flex; gap:14px; align-items:center; }
+nav button {
+  padding:10px 16px; border-radius:10px; border:1px solid transparent;
+  background:transparent; color:var(--muted); cursor:pointer; font-size:14px;
+  transition: all 0.18s ease;
+}
+nav button:hover { background: rgba(255,255,255,0.04); }
+nav button.active {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.18); color: var(--text);
+}
+
+/* Theme toggle */
+.theme-btn {
+  padding:10px 14px; border-radius:10px; border:none; cursor:pointer;
+  background: var(--accent); color:#07292f; font-weight:700;
+}
+
+/* ----------------- Pages ----------------- */
+.page { display:none; margin-top:10px; }
+.page.active { display:block; animation: fadeInPage 0.5s ease; }
+
+@keyframes fadeInPage {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------- Cards ----------------- */
+.card {
+  background: var(--card);
+  padding: 22px;
+  border-radius: var(--radius);
+  margin-bottom: 22px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.card:hover { transform: translateY(-4px); }
+
+.card h3 { margin:0 0 8px 0; font-size:15px; color:var(--muted); }
+
+.value { font-size:32px; margin-top:6px; }
+.meta { font-size:13px; color:var(--muted); margin-top:8px; }
+
+/* ----------------- Grid layout ----------------- */
+.grid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* ----------------- Meter / Bars ----------------- */
+.meter {
+  height: 14px;
+  width:100%;
+  background: rgba(255,255,255,0.10);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 8px;
+  padding: 2px;
+  box-sizing: border-box;
+}
+.meter i {
+  display:block; height:100%; width:0%; border-radius:8px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.7s cubic-bezier(.2,.9,.2,1);
+}
+
+/* ----------------- Snapshot ----------------- */
+.snapshot {
+  display:flex; flex-direction:column; gap:32px; margin-top:14px;
+}
+.snap-row { display:flex; flex-direction:column; gap:10px; }
+.snap-label {
+  font-size:15px; font-weight:600; color:var(--accent);
+  margin-bottom:2px;
+}
+
+/* ----------------- Alerts page ----------------- */
+.controls { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.controls button {
+  padding:8px 12px; border-radius:10px; border:none; cursor:pointer;
+  background: rgba(255,255,255,0.04); color:var(--text);
+}
+.controls button.active { background: var(--accent); color:#042e33; }
+
+#sortSelect {
+  padding:8px; margin-top:8px; background: rgba(255,255,255,0.03);
+  border-radius:8px; color:var(--text); border:1px solid rgba(255,255,255,0.06);
+}
+
+.alerts-list { display:grid; gap:14px; margin-top:14px; }
+.alert {
+  padding:14px; border-radius:14px; background: rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+/* ----------------- MAP PAGE ----------------- */
+.map-card {
+  padding: 25px;
+}
+
+/* MAP TABS (Pill style) */
+.map-tabs {
+  display:flex;
+  gap:14px;
+  margin-top:12px;
+  margin-bottom:18px;
+}
+
+.map-tab {
+  padding:10px 22px;
+  border-radius:25px;
+  border:1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  cursor:pointer;
+  font-weight:600;
+  transition: all 0.25s ease;
+}
+
+.map-tab.active {
+  background: var(--accent);
+  color:#07292f;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* MAP PANELS */
+.map-panel {
+  display:none;
+}
+
+.map-panel.active {
+  display:block;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* ZONE MAP (SVG) */
+.zone-svg {
+  width:100%;
+  height:auto;
+  margin-top:10px;
+}
+
+.zone-g rect {
+  fill:#192641;
+  stroke:#2D3D66;
+  stroke-width:2;
+  transition: all 0.25s ease;
+}
+
+.zone-g:hover rect {
+  fill:#24345A;
+  transform: translateY(-3px);
+  cursor:pointer;
+}
+
+.zone-g text {
+  fill:#9DCBFF;
+  font-size:14px;
+}
+
+/* REAL MAP */
+#realMap {
+  width:100%;
+  height:420px;
+  border-radius:14px;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+/* ----------------- Forms ----------------- */
+form { display:grid; gap:12px; }
+input, textarea {
+  width:100%; padding:12px; border-radius:12px;
+  border:1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.06);
+  color:var(--text); font-size:14px;
+}
+textarea { min-height:110px; resize:vertical; }
+
+.btn {
+  background: var(--accent); color:#07292f; border:none; padding:12px 16px;
+  border-radius:10px; cursor:pointer; font-weight:700; width:130px;
+}
+
+/* ----------------- Modal ----------------- */
+.modal-backdrop {
+  position:fixed; inset:0; display:none; justify-content:center; align-items:center;
+  background: rgba(5,10,25,0.7); z-index:9999;
+}
+.modal {
+  background: var(--card); padding:22px; border-radius:var(--radius);
+  min-width:300px; max-width:500px; border:1px solid rgba(255,255,255,0.12);
+}
+.modal h2 { margin:0 0 8px 0; }
+.modal p { margin:0 0 12px 0; color:var(--muted); }
+
+/* ----------------- Animations ----------------- */
+.fade-in { opacity:0; animation: fadeIn 0.7s forwards; }
+@keyframes fadeIn { to { opacity:1; } }
+
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ----------------- Light Theme ----------------- */
+body.light {
+  background: #F4F7FC;
+  color: #1B1F2A;
+}
+
+body.light .card {
+  background: #ffffff;
+  border-color: #D4DCE6;
+  box-shadow: 0 6px 20px rgba(10,20,30,0.06);
+}
+
+body.light nav button { color:#4a5568; }
+body.light nav button.active {
+  background:#CDEBFF; color:#003B73; border-color:transparent;
+}
+
+body.light .meter { background:#DBEAFE; }
+body.light .meter i {
+  background: linear-gradient(90deg, #06b6d4, #3b82f6);
+}
+
+body.light .alert {
+  background:#fff; border:1px solid #d4dce6;
+}
+
+body.light input, body.light textarea {
+  background:#fff; color:#000; border-color:#c3d1dd;
+}
+
+body.light .modal {
+  background:#fff; color:#0b1220; border-color:#dbe6ef;
+}
+
+/* ----------------- Responsive ----------------- */
+@media (max-width: 820px) {
+  .grid { grid-template-columns: 1fr; }
+  header { flex-direction:column; align-items:flex-start; gap:12px; }
+  .theme-btn { align-self:flex-end; }
+  .map { min-width:100%; }
+  .app { padding: 16px; }
+}
+
+@media (max-width: 420px) {
+  .title { font-size:18px; }
+  .value { font-size:26px; }
+  .btn { width:100%; }
+}

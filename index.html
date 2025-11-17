@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityPulse — Smart City Dashboard</title>
+
+  <!-- Leaflet MAP CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="logo">CP</div>
+        <div>
+          <div class="title">CityPulse</div>
+          <div class="subtitle">Smart City Information Dashboard</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-btn active" data-target="dashboard">Dashboard</button>
+        <button class="nav-btn" data-target="alerts">Alerts</button>
+        <button class="nav-btn" data-target="map">Map</button>
+        <button class="nav-btn" data-target="feedback">Feedback</button>
+      </nav>
+
+      <button id="themeToggle" class="theme-btn">☀ Light</button>
+    </header>
+
+
+    <!-- PAGE 1: DASHBOARD -->
+    <section id="dashboard" class="page active">
+
+      <section class="grid">
+        <div class="card fade-in">
+          <h3>Temperature</h3>
+          <div class="value" id="tempVal">-- °C</div>
+          <div class="meta" id="weatherDesc">--</div>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Air Quality Index (AQI)</h3>
+          <div class="value" id="aqiVal">--</div>
+          <div class="meter"><i id="aqiBar"></i></div>
+          <div class="meta" id="aqiStatus">--</div>
+          <div class="meta" id="aqiMeta"></div>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Traffic Density</h3>
+          <div class="value" id="trafficVal">--</div>
+          <div class="meter"><i id="trafficBar"></i></div>
+          <div class="meta" id="trafficNote">--</div>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Local Time</h3>
+          <div class="value" id="timeVal">--</div>
+          <div class="meta" id="dateVal"></div>
+        </div>
+      </section>
+
+      <!-- SNAPSHOT -->
+      <section class="card fade-in" style="margin-top: 22px;">
+        <h3>Quick Snapshot</h3>
+
+        <div class="snapshot">
+
+          <div class="snap-row">
+            <div class="snap-label">Park Availability</div>
+            <div class="meter"><i id="parkBar"></i></div>
+          </div>
+
+          <div class="snap-row">
+            <div class="snap-label">Public Transport Capacity</div>
+            <div class="meter"><i id="transBar"></i></div>
+          </div>
+
+        </div>
+      </section>
+    </section>
+
+
+
+    <!-- PAGE 2: ALERTS -->
+    <section id="alerts" class="page">
+      <div class="card fade-in">
+        <h3>City Alerts & News</h3>
+
+        <div class="controls">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="traffic">Traffic</button>
+          <button class="filter-btn" data-filter="weather">Weather</button>
+          <button class="filter-btn" data-filter="health">Health</button>
+          <button class="filter-btn" data-filter="notice">Notices</button>
+        </div>
+
+        <select id="sortSelect">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="type">By Category</option>
+        </select>
+
+        <div class="alerts-list" id="alertsList"></div>
+      </div>
+    </section>
+
+
+
+    <!-- PAGE 3: INTERACTIVE MAPS WITH TABS -->
+    <section id="map" class="page">
+
+      <div class="card map-card">
+        <h3>Interactive City Map</h3>
+
+        <!-- MAP TABS -->
+        <div class="map-tabs">
+          <button class="map-tab active" data-map="zoneMap">Zone Map</button>
+          <button class="map-tab" data-map="realMapWrap">Real Map</button>
+        </div>
+
+        <!-- ZONE MAP (SVG) -->
+        <div id="zoneMap" class="map-panel active">
+          <svg class="zone-svg" viewBox="0 0 600 360">
+
+            <g id="park" class="zone-g">
+              <rect x="32" y="40" width="200" height="130" rx="8"></rect>
+              <text x="40" y="70">Central Park</text>
+            </g>
+
+            <g id="hospital" class="zone-g">
+              <rect x="360" y="28" width="200" height="90" rx="8"></rect>
+              <text x="372" y="62">City Hospital</text>
+            </g>
+
+            <g id="school" class="zone-g">
+              <rect x="32" y="210" width="220" height="110" rx="8"></rect>
+              <text x="40" y="252">Northside High</text>
+            </g>
+
+            <g id="mall" class="zone-g">
+              <rect x="320" y="150" width="240" height="160" rx="8"></rect>
+              <text x="340" y="190">Lumen Mall</text>
+            </g>
+
+          </svg>
+        </div>
+
+        <!-- REAL MAP -->
+        <div id="realMapWrap" class="map-panel">
+          <div id="realMap"></div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- PAGE 4: FEEDBACK -->
+    <section id="feedback" class="page">
+      <div class="card form-card">
+        <h3>Feedback & Citizen Connect</h3>
+
+        <form id="feedbackForm">
+          <input id="fbName" placeholder="Your Name">
+          <input id="fbEmail" placeholder="Email">
+          <textarea id="fbMsg" placeholder="Your Message"></textarea>
+          <button class="btn" type="submit">Submit</button>
+        </form>
+
+      </div>
+    </section>
+
+  </div>
+
+
+
+  <!-- MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <h2 id="modalTitle"></h2>
+      <p id="modalBody"></p>
+      <button id="modalOk" class="btn">OK</button>
+    </div>
+  </div>
+
+
+  <!-- SCRIPTS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
